@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экскурсия по Историческому скверу Екатеринбурга</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+            overflow-x: hidden;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background: url('https://upload.wikimedia.org/wikipedia/commons/7/7a/Yekaterinburg_Historical_Square.jpg') no-repeat center/cover;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            position: relative;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        header h1 {
+            font-size: 42px;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: auto;
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+        section:nth-child(2) { animation-delay: 0.3s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.9s; }
+        section:nth-child(5) { animation-delay: 1.2s; }
+
+        section h2 {
+            color: #2c3e50;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        section p, section ul {
+            font-size: 18px;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            background: white;
+            margin: 10px auto;
+            padding: 15px 20px;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Блок с ценой */
+        .price-card {
+            background: white;
+            text-align: center;
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        .price-card h3 {
+            margin: 0 0 15px;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        .price-card .price {
+            font-size: 32px;
+            color: #27ae60;
+            margin: 10px 0 20px;
+            font-weight: bold;
+        }
+        .price-card button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .price-card button:hover {
+            background: #219150;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+            margin-top: 40px;
+        }
+        footer a {
+            color: #f1c40f;
+            text-decoration: none;
+        }
+
+        /* Плавное появление секций */
+        body.loaded section {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Экскурсия по Историческому скверу Екатеринбурга</h1>
+    </header>
+
+    <section>
+        <h2>О сквере</h2>
+        <p>
+            Исторический сквер — сердце Екатеринбурга. 
+            Здесь началась история города в 1723 году. 
+            Сегодня это любимое место прогулок, музеев и памятников.
+        </p>
+    </section>
+
+    <section>
+        <h2>Что вы увидите на экскурсии</h2>
+        <ul>
+            <li>Исторический музей Екатеринбурга</li>
+            <li>Плотинку — место основания города</li>
+            <li>Старинные здания XIX века</li>
+            <li>Скульптуры и памятники основателям</li>
+        </ul>
+        <div class="gallery">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Yekaterinburg_Dam.jpg" alt="Плотинка">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Yekaterinburg_Museum.jpg" alt="Исторический музей">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Yekaterinburg_Square_View.jpg" alt="Вид на сквер">
+        </div>
+    </section>
+
+    <section>
+        <h2>Запишитесь на экскурсию</h2>
+        <p>
+            Экскурсии ежедневно в 11:00 и 15:00. Продолжительность — 1,5 часа.  
+            <br><br>
+            <strong>Телефон:</strong> +7 (343) 123-45-67  
+            <br>
+            <strong>Email:</strong> info@ural-tour.ru
+        </p>
+    </section>
+
+    <section>
+        <h2>Стоимость экскурсии</h2>
+        <div class="price-card">
+            <h3>Экскурсия по Историческому скверу</h3>
+            <div class="price">500 ₽</div>
+            <button onclick="alert('Спасибо за покупку!')">Купить билет</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Экскурсии по Екатеринбургу | <a href="#">Связаться с нами</a></p>
+    </footer>
+
+    <script>
+        // Запуск анимаций после загрузки страницы
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
